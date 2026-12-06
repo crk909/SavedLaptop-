@@ -1,0 +1,168 @@
+//Corbin Knipfel, crk909, Assignment 4 Q1 demonstration of methods 5 and 7
+
+
+Initializing the system...
+Getting Ward information...
+Enter the name of the Ward: MyWard
+Enter the integer label of the first bed: 15
+Enter the integer label of the last bed: 21
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 2
+Getting Patient information...
+Enter the name of the patient: Paul
+Enter the health number of the patient: 123
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 3
+Getting Doctor information...
+Enter the name of the doctor: Bob
+Is the doctor a surgeon? (yes or no)n
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 4
+Assigning a new Doctor-Patient Association...
+Getting Patient information...
+Enter the health number of the patient: 123
+Getting Doctor information...
+Enter the name of the doctor: Bob
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 6
+Assigning a Patient to a Bed...
+Getting Patient information...
+Enter the health number of the patient: 123
+Enter the bed number for the patient: 17
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 5
+The following beds are currently unoccupied
+15, 16, 18, 19, 20, 21
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 9
+
+The patients in the system are 
+
+Name: Paul
+Health number: 123
+Bed: 17
+Doctors:  Bob,
+
+The doctors in the system are 
+
+Name: Bob
+Patients:  123,
+
+The ward is 
+Ward MyWard with capacity 7 has the following patients: 
+bed 15: 
+bed 16: 
+bed 17: Paul
+bed 18: 
+bed 19: 
+bed 20: 
+bed 21: 
+
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 7
+Releasing a Patient from the Ward...
+Getting Patient's information...
+Enter the health card number of the patient: 123
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 9
+
+The patients in the system are 
+
+The doctors in the system are 
+
+Name: Bob
+Patients: 
+
+The ward is 
+Ward MyWard with capacity 7 has the following patients: 
+bed 15: 
+bed 16: 
+bed 17: 
+bed 18: 
+bed 19: 
+bed 20: 
+bed 21: 
+
+Please select an operation to do
+1: quit
+2: add a new patient
+3: add a new doctor
+4: assign a doctor to a patient
+5: display the empty beds of the ward
+6: assign a patient a bed
+7: release a patient
+8: drop doctor-patient association
+9: display current system state
+Enter the number of your selection: 
