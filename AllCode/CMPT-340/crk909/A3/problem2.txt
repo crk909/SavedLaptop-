@@ -1,0 +1,34 @@
+This is the output for when running problem2.scala. 
+Tests are somewhat explained, but can see more info in the code
+
+C:\Users\Corbin\Desktop\crk909\A3>scala problem2.scala
+there was 1 deprecation warning; re-run with -deprecation for details
+1 warning found
+
+Testing map with Success PASSED
+Testing map with Error PASSED
+Testing flatMap with Success PASSED
+Testing flatMap with Error PASSED
+Testing getOrElse on Success[Int] PASSED
+Testing getOrElse on Error PASSED
+Testing getOrElse on Success[String] PASSED
+Testing orElse on Success[Int] PASSED
+Testing orElse on Error PASSED
+Testing orElse on Success[String] PASSED
+Testing map2 on Success,Error PASSED
+Testing map2 on Error,Success PASSED
+Testing map2 on Success,Success PASSED
+
+Seems that errors don't exactly match, so output to console
+Testing map2 with Error,Error expected: Errors(Seq('int overflow','div by 0'))
+Actual output: Errors(List(java.lang.Exception: Int overflow, java.lang.Exception: Div by 0))
+
+Testing traverse on allowed inputs PASSED
+Testing traverse with bad input expected: Errors(Seq('Must input positive int'))
+Actual output: Errors(List(java.lang.Exception: Must input positive int))
+
+
+Testing Try with function that should cause Error expected: Errors(Seq('div by 0'))
+Actual output: Errors(List(java.lang.ArithmeticException: / by zero))
+
+Testing Try with function that shouldn't output error PASSED

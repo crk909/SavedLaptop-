@@ -1,0 +1,16 @@
+2023.03.10 12:36:12 INFO  Started: Metals version 0.11.11 in workspace 'C:\Users\Corbin\Desktop\crk909\A2' for client Visual Studio Code 1.76.1.[0m
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J: Ignoring binding found at [jar:file:/C:/Users/Corbin/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/com/outr/scribe-slf4j_2.13/3.11.0/scribe-slf4j_2.13-3.11.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+2023.03.10 12:36:14 INFO  time: initialize in 2.01s[0m
+2023.03.10 12:36:23 WARN  Build server is not auto-connectable.[0m
+2023.03.10 12:36:23 WARN  no build tool detected in workspace 'C:\Users\Corbin\Desktop\crk909\A2'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. [0m
+2023.03.10 12:36:23 WARN  no build target for: C:\Users\Corbin\Desktop\crk909\A2\problem2.scala[0m
+2023.03.10 12:36:31 INFO  no build target found for C:\Users\Corbin\Desktop\crk909\A2\problem2.scala. Using presentation compiler with project's scala-library version: 3.2.2[0m
+2023.03.10 12:36:40 INFO  time: code lens generation in 17s[0m
+2023.03.10 12:40:18 INFO  Shutting down server[0m
+2023.03.10 12:40:18 INFO  shutting down Metals[0m
+2023.03.10 12:40:18 INFO  Exiting server[0m

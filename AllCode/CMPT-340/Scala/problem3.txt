@@ -1,0 +1,15 @@
+
+Problem 3
+------------------------
+LuhnDouble Test 1 Success
+LuhnDouble Test 2 Success
+LuhnDouble Test 3 Success
+LuhnDouble Test 4 Success
+LuhnDouble Test 5 Success
+AltMap Test 1 Success
+AltMap Test 2 Success
+AltMap Test 3 Success
+Luhn Test 1 Success
+Luhn Test 2 Success
+Luhn Test 3 Success
+---------------------

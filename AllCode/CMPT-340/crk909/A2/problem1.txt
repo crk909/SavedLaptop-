@@ -1,0 +1,38 @@
+Testing exists in the main methods of each of the problems. I have just copy pasted 
+the output here, with an overview of what each test is. The actual data used for 
+each test is coded into the main method, so it can be checked there.
+
+Problem 1:
+	
+------------
+Shuffle Test 1 Success
+Shuffle Test 2 Success
+Shuffle Test 3 Success
+Shuffle Test 4 Success
+Shuffle Test 5 Success
+Split Test 1 Success
+Split Test 2 Success
+Split Test 3 Success
+Out Shuffle Test 1 Success
+Out Shuffle Test 2 Success
+Out Shuffle Test 3 Success
+In Shuffle Test 1 Success
+In Shuffle Test 2 Success
+In Shuffle Test 3 Success
+NShuffle Test 1 Success
+NShuffle Test 2 Success
+NShuffle Test 3 Success
+HowManyShuffle Test 1 Success
+HowManyShuffle Test 2 Success
+HowManyShuffle Test 3 Success
+HowManyShuffle Test 5 Success
+It takes 52 inshuffles to return deck to same ordering
+It takes 8 outshuffles to return deck to same ordering
+----------
+
+All test have passed! From a call to howManyShuffles in the main method we also 
+found that the amount of in and outshuffles that must be done to get a deck back 
+to the same state. 
+
+It takes 52 inshuffles, but only 8 outshuffles.
+

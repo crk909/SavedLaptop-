@@ -1,0 +1,17 @@
+2023.03.15 00:46:16 INFO  Started: Metals version 0.11.11 in workspace 'C:\Users\Corbin\Desktop\Scala actors' for client Visual Studio Code 1.76.1.[0m
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J: Ignoring binding found at [jar:file:/C:/Users/Corbin/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/com/outr/scribe-slf4j_2.13/3.11.0/scribe-slf4j_2.13-3.11.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+2023.03.15 00:46:17 INFO  time: initialize in 0.95s[0m
+2023.03.15 00:46:21 WARN  Build server is not auto-connectable.[0m
+2023.03.15 00:46:21 WARN  no build tool detected in workspace 'C:\Users\Corbin\Desktop\Scala actors'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. [0m
+2023.03.15 00:47:32 INFO  [0m
+2023.03.15 00:47:32 INFO  Template applied in C:\Users\Corbin\Desktop\Scala actors\.\akka-scala-seed[0m
+2023.03.15 00:47:32 INFO  [0m
+2023.03.15 00:47:32 INFO  time: ran 'giter8.Giter8' in 8.69s[0m
+2023.03.15 00:47:41 INFO  Shutting down server[0m
+2023.03.15 00:47:41 INFO  shutting down Metals[0m
+2023.03.15 00:47:41 INFO  Exiting server[0m

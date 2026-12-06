@@ -1,0 +1,43 @@
+Corbin Knipfel
+crk909
+11232884
+
+Testing problem1 - Sorting
+
+Test with standard input:
+
+Initial list is:   List(1, 5, 2, 6, 3, 7, 9, 0)
+The sorted list is List(1, 2, 3, 5, 6, 7, 9)
+
+Initial list is:   List(9, 8, 7, 6, 5, 4, 3, 2, 1, 0)
+The sorted list is List(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+Initial list is:   List(3, 100, 2, 1000, 10000, 1, 10, 0)
+The sorted list is List(1, 2, 3, 10, 100, 1000, 10000)
+
+Testing with some different input
+
+Duplicates:
+
+Initial list is:   List(3, 6, 9, 6, 3, 9, 0)
+The sorted list is List(3, 3, 6, 6, 9, 9)
+
+
+All same number:
+
+Initial list is:   List(3, 3, 3, 3, 3, 3, 3, 3, 3, 0)
+The sorted list is List(3, 3, 3, 3, 3, 3, 3, 3, 3)
+
+
+Already sorted
+
+Initial list is:   List(1, 2, 3, 4, 0)
+The sorted list is List(1, 2, 3, 4)
+
+
+Single Element:
+
+Initial list is:   List(1, 0)
+The sorted list is List(1)
+
+

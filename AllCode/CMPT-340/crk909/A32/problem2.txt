@@ -1,0 +1,48 @@
+Corbin Knipfel, crk909
+-------------------------------------
+Explanation of problem2.scala
+Code is really very simple:
+
+findFactors(i) generates all factors of i, and outputs as a list
+
+sumFactors(i) uses findFactors, then sums the resulting list
+
+Finally, perfecto is defined as an infinite stream that uses these functions to find perfect numbers.
+It can in theory find infinitely many, but it reallllly gets slow after the first 4.
+
+--------------------------------------
+
+Testing findFactors
+findFactors(1) -> List()
+findFactors(6) -> List(3,2,1)
+findFactors(25) -> List(5,1)
+findFactors(100) -> List(50, 25, 20, 10, 5, 4, 2, 1)
+findFactors(496) -> List(248, 124, 62, 31, 16, 8, 4, 2, 1)
+
+This is all expected output
+
+--------------------------------------
+
+Testing sumFactors on perfectNumber
+sumFactors(6) -> 6
+sumFactors(28) -> 28
+sumFactors(496) -> 496
+
+Testing sumFactors on non-perfects
+sumFactors(5) -> 1
+sumFactors(25) -> 6
+sumFactors(100) -> 117
+sumFactors(146) -> 76 
+
+--------------------------------------
+
+Testing perfecto was just done by taking first n elements and printing
+perfecto.take(1).toList -> List(6)
+perfecto.take(2).toList -> List(6, 28)
+perfecto.take(3).toList -> List(6, 28, 496)
+perfecto.take(4).toList -> List(6, 28, 496, 8128)
+
+I let it run 30 minutes on take(5).toList, but it was still working on the next answer
+So I'll just have to trust that it works beyond these first 4 values.
+There's no reason it shouldn't, nothing but the basic property of perfect numbers is being used, 
+so it is safe to assume that if it works for these it should work for the rest of the numbers too

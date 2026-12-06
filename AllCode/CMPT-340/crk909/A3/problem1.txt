@@ -1,0 +1,29 @@
+Output from running problem2. 
+Test cases are described within source code.
+
+C:\Users\Corbin\Desktop\crk909\A3>scala problem1.scala 
+Child Test 1 Passed
+Child Test 2 Passed
+Child Test 3 Passed
+Child Test 4 Passed
+Grand Test 1 Passed
+Grand Test 2 Passed
+Grand Test 3 Passed
+Grand Test 4 Passed
+Grand Test 5 Passed
+Grand Test 6 Passed
+Sister Test 1 Passed
+Sister Test 2 Passed
+Sister Test 3 Passed
+Sister Test 4 Passed
+Cousin Test 1 Passed
+Cousin Test 2 Passed
+Cousin Test 3 Passed
+Cousin Test 4 Passed
+Cousin Test 5 Passed
+Uncle Test 1 Passed
+Uncle Test 2 Passed
+Uncle Test 3 Passed
+Uncle Test 4 Passed
+Uncle Test 5 Passed
+Uncle Test 6 Passed

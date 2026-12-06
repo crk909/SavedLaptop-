@@ -1,0 +1,36 @@
+Note: The representation I chose for a Branch having a null subtree is to pass in 
+or create an object of Leaf(null). 
+
+Problem 2
+--------------------------------
+Inorder 1 Success
+Preorder 1 Success
+Postorder 1 Success
+Inorder 2 Success
+Preorder 2 Success
+Postorder 2 Success
+Inorder 3 Success
+Preorder 3 Success
+Postorder 3 Success
+Search Test 1 Success
+Search Test 2 Success
+Search Test 3 Success
+Search Test 4 Success
+Search Test 5 Success
+Search Test 6 Success
+Search Test 7 Success
+Search Test 8 Success
+Search Test 9 Success
+Search Test 10 Success
+Replace Test 1 Success
+Replace Test 2 Success
+Replace Test 3 Success
+Replace Test 4 Success
+Inorder on Tree with null Leaf Success
+Preorder on Tree with null Leaf Success
+Postorder on Tree with null Leaf Success
+Replace on tree with null leaf success
+Replacing the null value on a null leaf Success
+Search for value on tree with null leaf Success
+Search for non-existent value on tree with null leaf Success
+-----------------------------------

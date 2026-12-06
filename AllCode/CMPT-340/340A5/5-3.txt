@@ -1,0 +1,21 @@
+Corbin Knipfel
+crk909
+11232884
+CMPT 340 A5Q3
+--------------------------------------------------------------
+
+1 ?- stepmother_of(camilla, louis).
+false.
+
+2 ?- findall(G, (deceased(D), child_of(P,D), child_of(G, P)), L).
+L = [george, charlotte, louis, archie, lilibet].
+
+3 ?- findall(R, (stepmother_of(camilla, R), senior_royal(R)), L). 
+L = [william].
+
+4 ?- findall(P, (parent_of(P, harry), parent_of(P, william)), L).
+L = [diana, charles].
+
+5 ?- findall(M, (male(M), female(F), parent_of(U, F), uncle_of(U, M)), L).
+L = [george, louis, archie].
+
