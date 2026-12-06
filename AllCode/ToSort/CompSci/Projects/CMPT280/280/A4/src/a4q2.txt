@@ -1,0 +1,188 @@
+Corbin Knipfel, 11232884, crk909
+
+
+Testing AVLTree280: 
+
+Creating a AVLTree280 of Integers:
+
+Ensuring that AVLTree280 reports as beings empty: 
+
+AVLTree280 is empty.
+
+Inserting 1, 3, 6, 9, 14, 67. In a normal binary tree this would result in a degenerate tree
+For testing, after each insertion/deletion the tree will be printed, and changes are clearly verifiable. subtree heights are only printed it the node is not a leaf node.
+
+Insert 1. No rotations necessary
+
+
+0: (1)
+
+Insert 3. Imbalance of 1, but no rotation needed
+
+
+    1: (3)
+0: (1)  LHeight=0  RHeight=1
+    1: -
+
+Insert 6. RR imbalance with 1 as critical node, Left rotation will be needed
+
+
+    1: (6)
+0: (3)  LHeight=1  RHeight=1
+    1: (1)
+
+Insert 9. No rotation needed.
+
+
+        2: (9)
+    1: (6)  LHeight=0  RHeight=1
+        2: -
+0: (3)  LHeight=1  RHeight=2
+    1: (1)
+
+Insert 14. RR imbalance with critical node 6. Left rotation will be needed.
+
+
+        2: (14)
+    1: (9)  LHeight=1  RHeight=1
+        2: (6)
+0: (3)  LHeight=1  RHeight=2
+    1: (1)
+
+Insert 67. RR Imbalance with critical node 3. Left rotation will be needed.
+This show that rotation works when the nodes being moved have child nodes
+
+
+        2: (67)
+    1: (14)  LHeight=0  RHeight=1
+        2: -
+0: (9)  LHeight=2  RHeight=2
+        2: (6)
+    1: (3)  LHeight=1  RHeight=1
+        2: (1)
+
+Inserting smaller numbers to cause a LL imbalance at critical node 1.
+
+Insert -1.
+
+
+        2: (67)
+    1: (14)  LHeight=0  RHeight=1
+        2: -
+0: (9)  LHeight=3  RHeight=2
+        2: (6)
+    1: (3)  LHeight=2  RHeight=1
+            3: -
+        2: (1)  LHeight=1  RHeight=0
+            3: (-1)
+
+Insert -4 This causes a LL imbalance with critical node 1, so a right rotation will be performed
+
+
+        2: (67)
+    1: (14)  LHeight=0  RHeight=1
+        2: -
+0: (9)  LHeight=3  RHeight=2
+        2: (6)
+    1: (3)  LHeight=2  RHeight=1
+            3: (1)
+        2: (-1)  LHeight=1  RHeight=1
+            3: (-4)
+
+Inserting 50 to cause a RL imbalance at critical node 14.
+Insert 50. Will require double left rotation to fix.
+
+
+        2: (67)
+    1: (50)  LHeight=1  RHeight=1
+        2: (14)
+0: (9)  LHeight=3  RHeight=2
+        2: (6)
+    1: (3)  LHeight=2  RHeight=1
+            3: (1)
+        2: (-1)  LHeight=1  RHeight=1
+            3: (-4)
+
+Deletion is done by calling search(x) with x being the item being looked for, and then calling deleteItem() if that item exists.
+Deleting 1. This tests deletion on a node with no children. No rotation should occur.
+
+
+        2: (67)
+    1: (50)  LHeight=1  RHeight=1
+        2: (14)
+0: (9)  LHeight=3  RHeight=2
+        2: (6)
+    1: (3)  LHeight=2  RHeight=1
+            3: -
+        2: (-1)  LHeight=1  RHeight=0
+            3: (-4)
+
+Deleting 6. Again is a node with no children, but a LL imbalance around 3 will be caused, and should be rebalanced.
+
+
+        2: (67)
+    1: (50)  LHeight=1  RHeight=1
+        2: (14)
+0: (9)  LHeight=2  RHeight=2
+        2: (3)
+    1: (-1)  LHeight=1  RHeight=1
+        2: (-4)
+
+Deleting 9. Should be replaced by 14 and should not cause an imbalance.
+
+
+        2: (67)
+    1: (50)  LHeight=0  RHeight=1
+        2: -
+0: (14)  LHeight=2  RHeight=2
+        2: (3)
+    1: (-1)  LHeight=1  RHeight=1
+        2: (-4)
+
+Delete 50. Since it has just 1 child it should be replaced by that child.
+
+
+    1: (67)
+0: (14)  LHeight=2  RHeight=1
+        2: (3)
+    1: (-1)  LHeight=1  RHeight=1
+        2: (-4)
+
+Now that insert and delete methods are tested for basic functionality, test edge cases and other methods.
+
+Testing clear method on existing tree
+
+0: -
+
+Tree is empty, which is correct.
+
+Testing for edge cases of delete method.
+First will insert 4 to so there is something to be deleted.
+
+0: (4)
+
+Now try to call deleteItem after searching for 6. This should throw an error, which will be printed
+
+Error caught: lib280.exception.NoCurrentItem280Exception: The cursor is not pointing to an item
+
+0: (4)
+
+It is clear that the tree was not changed.
+Try inserting 4. This should throw an error since the AVLTree cannot have duplicate items.
+
+Error caught: lib280.exception.DuplicateItems280Exception: The item to be inserted is already present in the AVLTree.
+
+0: (4)
+
+The item was not inserted, which is correct functionality.
+
+Now delete 4 and ensure that the tree is empty by checking itemExists() and isEmpty()
+
+0: -
+
+isEmpty() and itemExists() returned expected results.
+
+
+This is the end of my testing.
+
+Process finished with exit code 0

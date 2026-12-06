@@ -1,0 +1,46 @@
+Corbin Knipfel, 11232884, crk909, CMPT 145, Lab05
+
+Question 1:
+
+I used the waterfall method for this assignment. After reading the requirements, I considered the files that it would be testing, and 
+designed my program based off of that. After most of it was done, I did some incremental tweaking of the different functions, such as 
+changing some parts of the read_file() function to account for slight differences in file format.
+
+Question 2:
+
+For my design, I wrote function docstrings for the functions I would need before implementation. 
+This took less than an hour, and helped a lot when going to actually code, since I had a structure to follow
+
+I ended up not having to change much from my design, as it all worked once the functions were made, so I think that I planned well
+
+I had some problems with wrong file inputs causing errors in the read_file function, as 2D arrays need consistent shape
+I fixed this by returning an empty array if there are lines that have an incorrect amount of digits
+
+I did not have to create any functions that were not in my original design
+
+Question 3:
+
+I assumed it would be pretty quick, and the most basic implementation did only take about an hour.
+
+However, refining and testing took a lot longer than I expected, such as accounting for cases with integers not in 1-9, 
+or too many spaces between numbers, or completely blank lines seperating the file
+
+Setting up the test driver and making sure that all of the functions were working as well as possible took a bit longer than I expected
+
+Question 4:
+ 
+Using the test script to run the example files through did uncover some errors. I found that errors would be caused if the file had 
+multiple spaces between numbers, as that would add an empty string to the list in read_file(). After fixing this and having it work 
+on all of the example cases, I created some more cases to try creating errors.
+
+I managed to create errors by leaving some lines blank between an otherwise correct sudoku, and fixed that as well
+
+Testing overall took around 3 hours, though a lot of that was tinkering with the code to fix the errors I discovered
+I don't think that's too long, since some of that includes using print statements while actively implementing the code to make 
+sure the code is working up to that point
+
+Question 5:
+
+I spent probably close to 8 hours on this project over the week, which isnt too far above what I expected.
+I thought it might be a little quicker, but since I found a few errors that time increased somewhat
+

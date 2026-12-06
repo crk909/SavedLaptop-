@@ -1,0 +1,27 @@
+Corbin Knipfel, 11232884, crk909
+CMPT 280 Assignment 5
+
+
+1.
+Filename	Avg. Queries for hashQuestLog 	Avg. Queries for treeQuestLog
+_____________________________________________________________________________
+quests4.csv		    1.25                              2.0
+quests16.csv		    1.125			      4.0
+quests250.csv		    1.232			      13.34
+quests1000.csv 		    2.148			      18.08
+quests100000.csv	    1.45367			      30.8778
+
+
+2. O(1), since the average examined grows with collision percentage but is not
+very affected by a higher number of items, because at some point it expands the 
+table so the average collision decreases.
+
+3. O(logN) will be the average. 
+
+4. Tree would be better, since the keys are already in order it will just be an
+in-order transversal of O(N) to get them alphabetically, whereas for the hash log
+you would need to get the keys, which is O(N) and then sort them, which is on 
+average O(nlogn). O(N) for the tree is prefereable to O(logN) for the hash.
+
+5. If just looking for specific quests, the hash table is preferable, since it has 
+constant time lookup instead of log. O(1) is better than O(logN).	

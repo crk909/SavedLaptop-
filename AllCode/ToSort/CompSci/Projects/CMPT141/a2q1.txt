@@ -1,0 +1,15 @@
+a) Everytime the second function is called, total_before_tax will be an argument for the function add_tax
+  Additionally, Line 22 has the arguments 1 and 5, Line 25 has the arguments 3 and 4, Line 28 has the arguments 5 and 6.
+
+b) The function add_tax has the parameter subtotal, and the function blanket_total has the parameters number_of_blankets and price_per_blanket
+
+c) customer1,customer2,customer3,total,total_before_tax
+
+d)	i)local to blanket_total	ii)local to function add_tax 	iii)global 	iv)local to blanket_total
+
+e) There are two function definitions, on lines 1 and 10
+
+f) There are 4 function calls. If the program is ran, line 19 would be called 3 separate times, bringing the amount of calls to 6.Lines 22,25,28 would each be called once
+
+g) customer1 = 5.25 	customer2 = 12.6 	customer3 = 31.5
+

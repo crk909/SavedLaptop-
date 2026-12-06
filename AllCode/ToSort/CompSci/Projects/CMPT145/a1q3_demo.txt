@@ -1,0 +1,129 @@
+# Corbin Knipfel, 11232884, crk909, CMPT 145, Lab 05
+
+Proving it finds Pascal GUILTY when real triangles are input:
+
+Input:
+
+6
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+
+Output:
+Pascal is GUILTY
+
+Process finished with exit code 0
+
+Input2:
+
+8
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1
+
+Output:
+Pascal is GUILTY
+
+Process finished with exit code 0
+
+Input3:
+
+11
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1
+1 8 28 56 70 56 28 8 1
+1 9 36 84 126 126 84 36 9 1
+1 10 45 120 210 252 210 120 45 10 1
+
+Output:
+Pascal is GUILTY
+
+Process finished with exit code 0
+
+
+Showing that it finds Pascal innocent when fake triangles are input:
+
+Input:
+
+4
+1
+1 1
+1 2 1
+1 3 2 1
+
+Output:
+Pascal is NOT GUILTY
+
+Process finished with exit code 0
+
+Input:
+
+7
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 16 21 16 6 1
+
+Output:
+Pascal is NOT GUILTY
+
+Process finished with exit code 0
+
+Input:
+
+9
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1
+1 8 28 53 70 53 28 8 1
+
+
+Output:
+Pascal is NOT GUILTY
+
+Process finished with exit code 0
+
+
+
+
+
+Now that I have demonstrated that the program works, it is time to test the evidence triangle
+
+Input:
+
+7
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 16 20 16 6 1
+
+Output:
+Pascal is NOT GUILTY
+
+Process finished with exit code 0 
+

@@ -1,0 +1,318 @@
+Corbin Knipfel
+crk909
+CMPT 214
+Assignment 3 Documentation
+
+-------------------------------------------------------------------------------
+This program takes in a sequence of characters and plots them on a graph using
+the chaos game formula. For each character of input, if it relates to one of
+the vertices, (A,G,C,T) it moves the current point halfway to that vertex, and
+then leavs a marker (*) there in the Plot. This leads to an interesting visual
+when using large sequences. 
+
+For the Array of storage I have a global char** Plot, which is set up to have 
+spaces at every index initially, and changes an index to a star if the point
+ever lands there. At the end of the function, this array is printed row by 
+row, with a border surrounding it for visual clarity. Once printed, the 
+storage is freed and the program ends.
+
+For structures, I created a coord_t sturcture, containing two uint64_t values,
+named n (for numerator), and d (for denominator). This stores the value of 
+the coordinate as a fraction, since the plot goes from (0,0) to (1,1), so 
+each coordinate of a point can be held in fractional form, with the denominator
+always being larger than the numerator. Storing as two integers makes it easier
+to always be accurate without overflowing the value or relying on floating
+point operations. 
+
+My next structure, point_t, holds two coord_ts within it and represents a point
+on the graph. Holding two coordinates within one structure makes it easier to 
+hold them together as a point rather than two distinct coordinates, and makes
+it easier to make functions that use entire points as Input/output rather than
+having to send multiple coordinates individually.
+
+My third structure is ntide_t, which contains a character and a point. The 
+point stored within in ntide_t is intended to be the vertex on the graph that
+corresponds to the character that is placed at that corner of the graph (ACGT).
+This is helpful for iterating through the possible vertices when given a 
+character to find which one to use.
+
+I defined some values too, MAX_SCALE, which is the largest Scale that the 
+program will run for, and MIN_SCALE, which is the smallest Scale that it 
+will successfully run for. These are defined as 64 and 16 respectively.
+The value NUM_NTIDES is the amount of ntide_t that should be stored and 
+looped through. It is 4, since that is the amount of vertices for the graph.
+
+-------------------------------------------------------------------------------
+
+Now I will show the documentation for my functions and explain some of the 
+internal design.
+
+
+The first function is used to initialize the plot. 
+Documentation:
+// initialize_plot:
+//   Assign each element of global character array Plot[][] to a space
+//   character, ' '.
+// In:
+//   No input arguments.
+// Out:
+//   All characters in Plot[][] initialized.
+//   No return value.
+// Assumes:
+//   Presence of global variables Plot and Scale.
+//   Plot is of type char** and of dimension Scale X Scale.
+
+This function was given to me, so I did not really make any design choices 
+in this one. It simply loops through the Plot and assigns each index to a 
+space character (' ').
+
+-------------------------------------------------------------------------------
+
+The next function checks if an input integer is a power of two
+Documentation:
+//is_power_of_two:
+//   Checks to see if given number is equal to a power of two that can be
+//   stored in an int
+// In:
+//   int val : number to be checked
+// Out:
+//   _Bool that is true if val is equal to a power of two, false otherwise
+// Assumes:
+//   input is an integer
+
+To see if the input was a power of two, I set up a variable and looped it 
+through each possible power of 2 checking it against the input each time. 
+To go through each power, I started with one and the bit shifted left each 
+time. This makes it follow the sequence 1,2,4,8,16.... which is the same values
+as 2^0, 2^1, 2^2, 2^3, 2^4. This goes up to 2^31, the largest power of 2 that
+can be stored in a normal integer. If it still hasn't matched any, then the 
+input was not a power of 2, so it will return false.
+
+-------------------------------------------------------------------------------
+
+The next function is used to print the plot. 
+Documentation:
+//print_plot:
+//   Prints each character in the plot, as well as a bounding box for 
+//   nicer formatting
+// In:
+//   No input arguments.
+// Out:
+//   Visual representation of Plot array using ASCII characters
+// Assumes:
+//   Existence of global variables Plot and Scale, which should be a char** 
+//   and an int, respectively
+//   Plot is initialized, and has the shape (Scale x Scale)
+
+This function first prints the Top row, then prints the left border, the 
+contents of the row, and the right border. Finally it also prints the last
+row with the labels of the vertex and the bottom border. It does this with 
+for loops, looping an amount of times equal to the value of Scale.
+
+-------------------------------------------------------------------------------
+
+This function reduces both the numerator and denominator to prevent overflow
+Documentation:
+//reduce_coord:
+//   If the denominator of the input coord_t has it's high order bit set, 
+//   divides both denominator and numerator by 2 with a bit shift
+// In:
+//   coord_t old_coord : Starting coordinate to be cheched and possibly 
+//   modified
+// Out:
+//   coord_t that is old_coord if the high order bit of the denominator of 
+//   old_coord was not set. If the high order bit was set, returns old_coord 
+//   with both n and d bit shifted right by 1
+// Assumes:
+//   d and n of coord_t are both 64 bit unsigned integers
+
+This function first tests if the n value of the coordinate has its high order 
+bit set. If it is set, makes more room to prevent overflow by dropping the 
+least significant bit through a bit shift to the right. This does lose a tiny
+amount of specificity, since if the smallest bit of was a 1 it is lost. This 
+is not enough to change the values, and is neccessary to prevent overflow. 
+
+-------------------------------------------------------------------------------
+
+The next function reduces both coordinates of a point.
+Documentation:
+//reduce_point:
+//   Calls reduce coord of both the x and y coordinates of a given point 
+//   to ensure that the point will not overflow any of it's coordinate's
+//   numerators or denominator
+// In: 
+//   point_t old_point : Point to be reduced if necessary
+// Out:
+//   Returns point_t, with both coordinates being checked and reduced 
+//   if necessary
+// Assumes:
+//   both x and y are set to coords with n and d being 
+//   64 bit unsigned integers
+//   reduce_coord() is defined and correctly returns reduced coord_t
+
+This function simply calls for both of the coordinates to be run through 
+reduce_coord, and then returns the point. There were not any additional 
+decisions to make
+
+-------------------------------------------------------------------------------
+
+This scales a coordinate to a value that can be used as an index to plot it
+//scale_coord:
+//   Turns the input coordinate into a single integer representation, 
+//   that can be used to index on Plot
+// In:
+//   coord_t coord: Coordinate to be scaled to a value corresponding 
+//   to an index on the graph
+// Out:
+//   Returns an unsigned int that represents the value of the coordinate 
+//   in a single value
+// Assumes:
+//   d value of coordinate is a power of 2
+//   value of d is greater than the value of n
+//   Existence of int Scale, which is equal to a power of two
+
+I chose to do this function using bit-shifting. Since Scale and the 
+denominator of the other point will both be equal to some power of 2, both 
+will be represented as a single one surrounded by zeroes in the data. I then
+bit-shift a value set to be equal to Scale until it is equal to the 
+denominator, and then bit return a value that is n bit-shifted the same amount
+of times but in the opposite direction to get an integer that is indexable on
+Plot. 
+I also set this copy of Scale to be of type uint64_t to make comparisons 
+between it and the denominator more convenient.  
+
+An example of this functionality would be if n = 98, d = 128, and Scale = 64,
+then d = 2^7, while Scale = 2^6. Since the copy of scale would only need to be
+shifted left once to equal d, the return should be n shifted once right. This
+is best represented in binary. Ignoring extra 0 filled bytes to the left, 
+n = 98 = 01100010
+bit-shifting to the right gives 00110001, which as an int is 49. 
+
+-------------------------------------------------------------------------------
+
+The next function plots a point onto Plot
+Documentation:
+//plot_point:
+//   Places the point onto Plot, with the indexes specified by an integer
+//   representation of its coords
+// In:
+//   point_t point: the Point to be plotted
+// Out:
+//   Modifies the point on the Plot specified by point to contain 
+//   a '*' character
+// Assumes:
+//   Plot exists as a global char** and is initialized
+//   Assumes scale_coord takes in a coord_t and returns a value 
+//   that corresponds to the point 
+
+This takes a point, gets the Scaled values for both coordinates, and uses
+those as the index to Plot it on the chart. Since the graph (0,0) is the 
+bottom left, and in a 2D array [0][0] is in the top left, the row accessed
+is actually Scale-y-1, rather than just y.
+
+-------------------------------------------------------------------------------
+
+Function to find the middle point between two others.
+It is used to find the next point in the sequence after 
+Documentation:
+//determine_midpoint:
+//   Finds and returns a new point in the middle of two input points
+// In:
+//   point_t pnt1: The first point to be looked at
+//   point_t pnt2: The second point to be looked at. 
+//   This should be one of the corners
+// Out:
+//   point_t that is the midpoint between pnt1 and pnt2
+// Assumes:
+//   pnt1 is reduced before being passed in
+//   pnt2 is the point for one of the corners, 
+//   coord_t x and y for point 2 will both be either {0,1} or {1,1}
+
+This function uses the assumption that the second point is the vertex on one 
+of the corners of the graph. This means that it can not be generalized to any
+two points, but it is more efficient for the design of this program. Since pnt2
+is a vertex, the denominator of both coordinates will be 1, and the numerators
+will be either one or 0. For each of x and y, if the numerator of pnt2 for them
+is 1, the numerator of pnt1 is equal to itself plus the denominator of pnt1. 
+Otherwise, if the numerator of pnt2 is 0, the corresponding numerator of pnt1
+remains unchanged. In either case, the denominators of pnt1 are doubled, and 
+then the point is returned. This return value is equal to the next point in 
+the chaos game sequence.
+
+-------------------------------------------------------------------------------
+
+Final function is used to do a step in the chaos game sequence
+Documentation:
+//cgr:
+//   Determines the next point in the sequence based on the current point 
+//   and the next input character
+// In:
+//   point_t in_point: The previous point in the sequence
+//   char in_char: The next character in the sequence
+// Out:
+//   point_t that is the next point in the chaos game sequence, 
+//   calls for it to be plotted
+// Assumes:
+//   alphabet is a global array of ntide_t that contains points mapped 
+
+This takes in the current point and a character in order to find the next 
+point in the chaos game sequence. It finds the appropriate vertex for the 
+second point if one exists. Otherwise if the character does not match any 
+of the vertices, nothing happens and the current point is returned. After 
+finding a second point the function first tries to recude the first point, 
+as the following operation could otherwise cause integer overflow. It then 
+calls determine_midpoint to find the next point in the sequence, and then 
+sends that point as the argument for plot_point, charting that new points 
+location. Finally it returns the point.
+
+For finding the corresponding vertex to the character, I found it useful to 
+first convert the input characted to uppercase using toupper(), which leaves 
+it unchanged if it was already uppercase. It then loops through the alphabet 
+containing all the possible ntide_t structures. If any of the character 
+portions of the structure match the input character, the corresponding vertex
+is the second point to use, and if none match there operations will not 
+be performed. The for loop for alphabet is NUM_NTIDES long, to only access
+the existing entries, and to avoid using a magic number.
+
+-------------------------------------------------------------------------------
+
+The main function 
+Documentation:
+//main:
+//   Validates the input of the argument, and then sets up the Scale and Plot
+//   Once that is all set up the program reads characters from stdin until
+//   it reaches EOF, adn for each character gives it to the function that runs
+//   the next iteration in the chaos game.
+//In:
+//   int argc: The number of arguments passed in to the program
+//   char* argv[] The array containing the argumentst passed in to the function
+//Out:
+//   No output, but calls many functions which do have output
+//Assumes:
+//   Supporting functions all defined and working
+//   Plot is globally declared as a char**
+//   Scale is globally defined as a uint64_t
+//   Characters to be used for the chaos game are in stdin stream
+
+The main function does have some implementation within it, but mostly calls 
+the other functions to run the program. First it checks the value of the 
+argument passed with the function, and returns an appropriate message if it is
+not a valid value for being assigned to Scale. 
+
+If it passes the test, it sets 
+that value to Scale and allocates space for the Plot of Scale x Scale. I used 
+malloc instead of calloc for this allocation, since there alreadfy existed a
+function to initialize the values of the indexes. I also had to use malloc 
+twice, the first time allocating the whole array, and then next allocating 
+space for each row using a for loop.
+
+Finally it sets the initial point equal to the middle of the graph, and then
+starts the chaos game sequence using that point and the first character from
+stdin. I used getc(stdin) to get characters, because this will return EOF 
+when it fails to find another character from stdin. Once it reaches this, the
+sequence is complete, so the while loop ends and the plot is printed using
+the print_plot() function. It the frees the space that was allocated, and the
+program ends.
+
+
+

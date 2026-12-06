@@ -1,0 +1,67 @@
+Corbin Knipfel, 11232884, crk909, CMPT145, Lab Section 05
+
+
+Question 1:
+
+copy1()
+- Creates a copy, but uses same object
+- Is not suitable
+
+copy2()
+- Creates a copy
+- Is suitable
+
+copy3()
+- Creates a copy
+- Is suitable
+
+copy4()
+- Creates a copy
+- Is suitable
+
+copy5()
+- Does not make a copy
+- Not suitable
+
+
+Question 2:
+List of changes
+
+Function: get_data(n,data)
+	1. Just added a return function for the list data, since it was creating it locally but not sending it back to the global frame
+
+Function: find_min_and_max(data,the_min,the_max)
+	1. This function was inneficient so i replaced it with two global statements that set the_min and the_max to their values
+	  this is fine, since these values are not changed throughout the function, and can be accessed inside functions
+
+Function: counting(data)
+	1. removed the lines declaring the_min and the_max, since they are now global
+	2. removed function call to find_min_and_max, since function is removed
+	3. Changed fsize to equal the_max - the_min + 1, since this makes a correct size for frequency for all numbers
+	4. Within the for loop, removed the + 1 after j = d - the_min
+Function: draw_histogram(frequency, the_min, the_max)
+	1. Removed the parameters for the_min and the_max, since they are global and do not need to be passed in
+	2. Changed (for f in frequency:) to (for i in range(len(frequency)):) to loop through indexes instead of values
+	3. Changed print line to print(i + the_min, '*'*frequency[i])
+		Adding the_min to i makes it print the number that the value located at the index and represents, and frequency[i] is
+		the count of those numbers appearing in the input, since i does not represent that now
+Outside of functions:
+	1. Added lines after the line that gives data a value (line 38) that set the_min = min(data) and the_max = max(data)
+
+
+Question 4:
+
+	- Correctness
+I am confident that this would work on very large triangles. Since none of the functions are hard coded to a certain 
+it should work with any triangle that is at least 2 rows
+	- Efficiency
+I believe this should be efficient enough. For generating a very large number of triangles it might slow down somewhat, but I cannot 
+think of any quicker ways to solve this, so I am satisfied with the efficiency
+	- Reusability
+This function is split into easily understood functions. I believe that someone reading the code should have no problem understanding it
+	- Robustness
+As long as the file input is valid and contains only integers on each line, there shouldn't be issues. I could try to add more warnings 
+though, as it could crash otherwise. 
+	- Time spent
+I thought it might take a little longer, but it ended up only taking about 1.5 hours, including testing. I expected the problem to 
+be a little harder, but once I figured out how to create new rows it was quite simple 

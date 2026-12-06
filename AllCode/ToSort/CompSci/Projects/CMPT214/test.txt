@@ -1,0 +1,13 @@
+
+int main(void){
+   int c;
+   int s = 0;
+
+   while ((c = getc(stdin)) != EOF)
+   {
+      s++;
+      printf("%c", c);
+   }
+
+   printf("Size: %d\n", s);
+}

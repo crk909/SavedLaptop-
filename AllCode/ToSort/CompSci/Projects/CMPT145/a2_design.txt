@@ -1,0 +1,70 @@
+Corbin Knipfel, 11232884, crk909, CMPT 145, Lab05
+
+Overall project should read the input into a list of lists and then move them into a 2D array, then test each row, column, and block
+to ensure that they each contain the numbers 1 through 9
+
+Functions:
+
+read_file(file_name):
+	- Should take the file and read each line into a list of integers
+	- That line will be appended to a list of lists, which will contain each row in a list
+	- Then will create a 2D array out of this, and return it
+
+	Purpose: Take an input file and convert its data into a 2D array to be used by the other parts of the program
+	pre-conditions: String containing name of a file present in the environment
+			File corresponding to name should contain 9 rows of 9 single-digit integers
+	post-conditions: None
+	return: 2D array with shape 9 x 9 with a single-digit integer at each position
+
+check_chunk(chunk):
+	- Will check that 1 through 9 are all present in a given chunk
+	
+	Purpose: Checks a given section to confirm that it meets the conditions of being a valid sudoku
+		If the chunk fails the test it will set the 
+	pre-conditions: Slice of array containing 9 integers
+	post_conditions: None
+	return: Will return boolean value telling whether or not the chunk contains 1 through 9 in it
+	
+
+test_rows(array):
+	
+	Purpose: Splits the array into 9 integer chunks by rows, in order to pass them into the test function
+	pre-conditions: 9 x 9 array containing integers 
+	post-conditions: None
+	return: If any of the check_chunk() calls returned False, return False, otherwise returns True
+
+test_columns(array):
+
+	purpose: Splits the array into 9 integer chunks by columns, in order to pass them into the test function
+	pre-conditions: 9 x 9 array containing integers
+	post-conditions: None
+	return: If any of the check_chunk() calls returned False, return False, otherwise returns True
+
+test_blocks(array):
+	
+	purpose: Splits the array into 9 chunks, each being 3 x 3 integers, and then calls check_chunk() with the integers of 
+		that block as the parameters
+	pre-conditions: 9 x 9 array containing integers 
+	post-conditions: None
+	return: If any of the check_chunk() calls returned False, return False, otherwise returns True 
+
+test_sudoku(array):
+	Purpose: Calls the other functions that test the rows, columns, and blocks
+   	Pre-conditions: 9 x 9 array containing integers
+   	Post-conditions: None
+   	Return: Boolean value representing if it is a valid sudoku. Will only be true if all 3 other test functions returned True
+
+
+Testing:
+
+I will do testing on check_chunks() individually, but the others will have to use implementation testing
+
+The test_rows(), test_columns() and test_blocks() functions all need the file read before it can be used, so the test cases assume 
+that the read function already works
+
+Finally, I will test the entire program together on all of the files, and if it passes on all of those, I will say that it works
+
+
+
+    
+	

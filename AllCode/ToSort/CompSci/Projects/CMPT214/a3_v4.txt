@@ -1,0 +1,90 @@
+
+#include <stdio.h>
+#include <stdbool.h>
+#include <string.h>
+
+#define MIN_SCALE 16
+#define MAX_SCALE 64
+#define NUM_NTIDES 4
+
+char **Plot;
+int Scale;
+
+
+// initialize_plot:
+//   Assign each element of global character array Plot[][] to a space
+//   character, ' '.
+// In:
+//   No input arguments.
+// Out:
+//   All characters in Plot[][] initialized.
+//   No return value.
+// Assumes:
+//   Presence of global variables Plot and Scale.
+//   Plot is of type char** and of dimension Scale X Scale.
+void initialize_plot( void ) {
+  int i, j;
+
+  for( i=0; i<Scale; i++ ) {
+      for( j=0; j<Scale; j++ ) {
+          Plot[i][j] = ' ';
+      }
+  }
+}
+
+
+//is_power_of_two:
+//   Checks to see if given number is equal to a power of two that can be stored in an int
+// In:
+//   int val : number to be checked
+// Out:
+//   _Bool that is true if val is equal to a power of two, false otherwise
+// Assumes:
+//   input is an integer
+_Bool is_power_of_2( int val){
+   int power = 1;
+   for(int i = 0; i < 31 ; i++){
+      if(val == power){
+         return true;
+      }
+      //Bit-shifts the current power to the next
+      power <<= 1;
+   }
+
+   //If this is reached, then val was not equal to any power of 2 up to 30
+   //since that is the highest single bit an int holds
+   return false;
+}
+
+
+int main(int argc, char *argv[]){
+
+   //Checks argc to make sure it is two
+   if (argc != 2){
+      printf("ERROR: Wrong amount of arguments given. Must be given only an argument for scale of the plot");
+      return 0;
+   }
+
+   //Checks to ensure that second argument is convertable to an integer
+//   for(int i = 0 ; i < strlen(argv[1]) ; i++){
+//      if(!isdigit(argv[1][i])){
+//         printf("ERROR: Program requires second input to be a decimal integer.\n"); 
+//        return 0;
+//      }
+//   }
+
+   //Assigns the value passed in as second argument to Scale
+   sscanf(argv[1], "%d", &Scale);
+
+   //Checks to see
+   if(!is_power_of_2(Scale)){
+      printf("ERROR: Second input must be a power of two.\n");
+      return 0;
+   }
+
+   //Checks to ensure scale is acceptable value, must be between MAX_SCALE and MIN_SCALE, inclusive
+   if(Scale > MAX_SCALE || Scale < MIN_SCALE){
+      printf("ERROR: Second input was not acceptable value. Must be between 16 and 64.\n");
+      return 0;
+   }
+}

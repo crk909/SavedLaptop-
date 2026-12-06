@@ -1,0 +1,12 @@
+# Corbin Knipfel, 11232884, crk909, CMPT 145, Lab 05
+
+
+Changes to create()
+	- Defined 'max' and 'min' in dictionary as None
+
+Changes to add()
+	- Added tests for setting and updating the 'max' and 'min' values 
+		-Sets max and min to first number input
+		-Tests each following number against max and min
+			-If larger than max, becomes max
+			-If smaller than min, becomes min
