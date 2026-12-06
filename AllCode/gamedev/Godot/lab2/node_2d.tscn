@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhoxb634jho0g"]
+
+[ext_resource type="PackedScene" uid="uid://dvr2xdqnot4da" path="res://player.tscn" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://bcsku4w331rt5" path="res://pickup.tscn" id="2_0e48y"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_wtcfe")]
+position = Vector2(448, 276)
+
+[node name="Pickup" parent="." instance=ExtResource("2_0e48y")]
+position = Vector2(857, 580)
+
+[node name="Pickup2" parent="." instance=ExtResource("2_0e48y")]
+position = Vector2(272, 540)
+
+[node name="Pickup3" parent="." instance=ExtResource("2_0e48y")]

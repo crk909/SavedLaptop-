@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://t74h6kp0cmjt"]
+
+[ext_resource type="Script" uid="uid://72c15n4mna23" path="res://Player.gd" id="1_i25i0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rihsh"]
+
+[node name="Player2" type="CharacterBody2D"]
+script = ExtResource("1_i25i0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_rihsh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
