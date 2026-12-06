@@ -1,0 +1,124 @@
+# Corbin Knipfel, 11232884, crk909, CMPT 145, Lab 05
+
+# CMPT 145: Abstract Data Types
+# Defines the Statistics ADT
+# Calculate mean and variance.
+
+# Implementation
+# Do the calculations without storing all the data!
+# Uses a dictionary as a record to store three quantities:
+#   'count':     the number of data values added
+#   'avg':       the running average of the values added
+#
+# These values can be modified every time a new data value is 
+# added, so that the mean and variance can be calculated quickly  
+# as needed.  This approach means that we do not need to store  
+# the data values themselves, which could save a lot of space.
+
+#####################################################################
+# NOTE: This version of the Statistics ADT is simplified for
+# Assignment 3: all calculations relevant to variance are removed.
+# This makes the testing a little easier!
+#####################################################################
+
+def create():
+    """
+    Purpose:
+        Create a Statistics record.
+    Pre-conditions:
+        (none)
+    Post-conditions:
+        a new record is allocated
+    Return:
+        A reference to a Statistics record.
+    """
+    b = {}
+    b['count'] = 0      # how many data values have been seen
+    b['avg'] = 0
+    b['max'] = None
+    b['min'] = None
+    # the running average so far
+    return b
+
+
+def add(stat, value):
+    """
+    Purpose:
+        Use the given value in the calculation of statistics.
+    Pre-Conditions:
+        stat: a Statistics record
+        value: the value to be added
+    Post-Conditions:
+        none
+    Return:
+        none
+    """
+    stat['count'] += 1
+    k = stat['count']           # convenience
+    diff = value - stat['avg']  # convenience
+    stat['avg'] += diff/k
+    if stat['count'] == 1:
+        stat['max'] = value
+        stat['min'] = value
+    elif value > stat['max']:
+        stat['max'] = value
+    elif value < stat['min']:
+        stat['min'] = value
+
+
+def mean(stat):
+    """
+    Purpose:
+        Return the mean of all the values seen so far.
+    Pre-conditions:
+        stat: the Statistics record
+    Post-conditions:
+        (none)
+    Return:
+        The mean of the data seen so far.
+        Note: if no data has been seen, 0 is returned.
+              This is clearly false.
+    """
+    return stat['avg']
+
+
+def maximum(stat):
+    """
+    Purpose:
+        Return the maximum value of all the values seen so far
+    Pre-conditions:
+        stat: the Statistics record
+    Post-conditions:
+        (none)
+    Return:
+        Integer or float of the maximum value of the data seen
+    """
+    return stat['max']
+
+
+def minimum(stat):
+    """
+    Purpose:
+        Return the minimum value of all the values seen so far
+    Pre-conditions:
+        stat: the Statistics record
+    Post-conditions:
+        (none)
+    Return:
+        Integer or float of the minimum value of the data seen
+    """
+    return stat['min']
+
+
+def count(stat):
+    '''
+    Purpose:
+        Return the number of data points seen so far
+    Pre-conditions:
+        stat: the Statistics record
+    Post-conditions:
+        (none)
+    Return:
+        Integer of how many numbers have been seen in the data set
+    '''
+    return stat['count']
