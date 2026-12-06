@@ -1,0 +1,33 @@
+Install XAMPP with default controls
+
+Git bash
+	- Allows you to use git commands in Windows
+
+
+Commands to run
+
+	git config --global user.name="yournamehere"
+	git config --global user.email="youremail"
+
+Navigate to where you want to store the repository
+	- If in XAMPP this should be in the htdocs folder
+
+
+	git clone git@git.cs.usask.ca:chw412/cmpt370.git
+	
+The clone might not work yet, if so you need to set up SSH key:
+
+	ssh-keygen -t ed25519 -C "Name for key"
+		- Let it store in default folder
+		- enter passphrase you'll remember, doesn't have to be super strong
+	
+	cat ~/.ssh/id_ed25519.pub | clip
+		- This copies your key to clipboard
+	In git go to   Edit Profile -> SSH Keys
+		- Paste value from previous command
+
+Now clone should work, run that again
+
+
+Open XAMPP, run Apache and MySQL
+	- 
